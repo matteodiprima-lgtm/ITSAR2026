@@ -102,7 +102,7 @@ public class LightningWeapon : Weapon
 
                     SpawnBolt(origin, hitPos);
                     Stun(h);
-                    h.TakeDamage(damage);
+                    h.TakeDamage(damage / 2f);
                     nextWave.Add(hitPos);
 
                     // Un solo suono per ondata
