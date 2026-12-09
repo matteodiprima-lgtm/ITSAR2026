@@ -4647,7 +4647,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1653389501}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3384e804fb97f274c9bfd0f127827ade, type: 3}
   m_Name: 
@@ -4668,7 +4668,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1653389501}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 647ae7c2afbdb6945b4f147bf465f04d, type: 3}
   m_Name: 
@@ -4688,7 +4688,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1653389501}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c26c4d587e9deb429b0ad42486807db, type: 3}
   m_Name: 
@@ -4713,11 +4713,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightningWeapon
   targeter: {fileID: 0}
   damage: 20
-  cooldown: 10
-  chainRadius: 2
+  cooldown: 5
+  chainRadius: 15
   maxJumps: 10
   jumpDelay: 0.08
   skyHeight: 15
+  stunDuration: 0.3
   enemyMask:
     serializedVersion: 2
     m_Bits: 512

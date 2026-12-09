@@ -63,11 +63,16 @@ public class LightningWeapon : Weapon
     {
         // Nemici già colpiti: non possono essere ripresi dalla propagazione
         var alreadyHit = new HashSet<Health>();
-        var currentWave = new List<Health> { firstTarget };
+
+        // Posizioni da cui propagare (salvate al momento del colpo,
+        // così funzionano anche se il nemico muore e viene distrutto)
+        var currentWave = new List<Vector3>();
         alreadyHit.Add(firstTarget);
 
         // Il primo colpo cade dall'alto
         Vector3 impact = firstTarget.transform.position;
+        currentWave.Add(impact);
+
         SpawnBolt(impact + Vector3.up * skyHeight, impact);
         PlaySound(strikeSound, impact, strikeVolume);
         Stun(firstTarget);
@@ -80,14 +85,11 @@ public class LightningWeapon : Weapon
             if (jumpDelay > 0f)
                 yield return new WaitForSeconds(jumpDelay);
 
-            var nextWave = new List<Health>();
+            var nextWave = new List<Vector3>();
+            bool soundPlayed = false;
 
-            foreach (Health source in currentWave)
+            foreach (Vector3 origin in currentWave)
             {
-                // La sorgente potrebbe essere morta/distrutta nel frattempo
-                if (source == null) continue;
-
-                Vector3 origin = source.transform.position;
                 int count = Physics.OverlapSphereNonAlloc(
                     origin, chainRadius, hitBuffer, enemyMask);
 
@@ -96,16 +98,21 @@ public class LightningWeapon : Weapon
                     Health h = GetHealth(hitBuffer[i].transform);
                     if (h == null || !alreadyHit.Add(h)) continue; // già colpito
 
-                    SpawnBolt(origin, h.transform.position);
+                    Vector3 hitPos = h.transform.position;
+
+                    SpawnBolt(origin, hitPos);
                     Stun(h);
                     h.TakeDamage(damage);
-                    nextWave.Add(h);
+                    nextWave.Add(hitPos);
+
+                    // Un solo suono per ondata
+                    if (!soundPlayed)
+                    {
+                        PlaySound(jumpSound, hitPos, jumpVolume);
+                        soundPlayed = true;
+                    }
                 }
             }
-
-            // Un solo suono per ondata, anche se i nemici colpiti sono molti
-            if (nextWave.Count > 0 && nextWave[0] != null)
-                PlaySound(jumpSound, nextWave[0].transform.position, jumpVolume);
 
             currentWave = nextWave;
             jumps++;
