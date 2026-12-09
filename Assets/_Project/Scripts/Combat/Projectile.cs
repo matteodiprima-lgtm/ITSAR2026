@@ -3,19 +3,23 @@ using UnityEngine;
 /// <summary>
 /// Proiettile con Rigidbody cinematico e collider trigger.
 /// Si muove in FixedUpdate con MovePosition: così la fisica rileva correttamente i trigger.
+/// Può essere esteso (es. BazookaRocket): Awake, OnLifetimeEnd e OnTriggerEnter sono virtual.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float lifetime = 2f;
-    [SerializeField, Tooltip("Layer che subiscono danno")] private LayerMask damageMask;
+    // protected: le classi figlie possono leggerli/impostarli (prima erano private)
+    [SerializeField] protected float lifetime = 2f;
+    [SerializeField, Tooltip("Layer che subiscono danno")] protected LayerMask damageMask;
 
-    private Rigidbody body;
+    protected Rigidbody body;
+    protected float damage;
+
     private Vector3 velocity;
-    private float damage;
     private float timeLeft;
 
-    private void Awake()
+    // virtual: una classe figlia può estenderlo con override + base.Awake()
+    protected virtual void Awake()
     {
         body = GetComponent<Rigidbody>();
         body.isKinematic = true;
@@ -38,11 +42,17 @@ public class Projectile : MonoBehaviour
         timeLeft -= Time.fixedDeltaTime;
         if (timeLeft <= 0f)
         {
-            Destroy(gameObject);
+            OnLifetimeEnd();
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    /// <summary>Chiamato quando scade il tempo di vita. Di default il proiettile sparisce; le classi figlie possono cambiarlo.</summary>
+    protected virtual void OnLifetimeEnd()
+    {
+        Destroy(gameObject);
+    }
+
+    protected virtual void OnTriggerEnter(Collider other)
     {
         // Confronto con la LayerMask: il bit del layer dell'altro oggetto è acceso?
         bool damageable = (damageMask.value & (1 << other.gameObject.layer)) != 0;

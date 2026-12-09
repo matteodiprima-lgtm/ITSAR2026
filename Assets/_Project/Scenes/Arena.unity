@@ -4501,6 +4501,7 @@ GameObject:
   - component: {fileID: 1653389510}
   - component: {fileID: 1653389509}
   - component: {fileID: 1653389513}
+  - component: {fileID: 1653389514}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -4729,6 +4730,34 @@ MonoBehaviour:
   jumpVolume: 0.5
   pitchVariation: 0.1
   spatialBlend: 0.5
+--- !u!114 &1653389514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653389501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69c151ee8a40b4a4e96f8b48dd490019, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BazookaWeapon
+  targeter: {fileID: 0}
+  damage: 10
+  cooldown: 1
+  rocketPrefab: {fileID: 2638361653566147984, guid: f47967e5db6ca17439924ebf09784a8b, type: 3}
+  muzzle: {fileID: 718965398}
+  projectileSpeed: 10
+  projectileLifetime: 5
+  flattenAim: 1
+  explosionRadius: 2
+  splashDamageMultiplier: 0.5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  explosionEffectPrefab: {fileID: 2506300531474168437, guid: e17aa85d817d74c4da20cad5c7d6158a, type: 3}
+  explosionEffectDuration: 2
+  logDebug: 1
 --- !u!1 &1658393533
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
 
 /// <summary>
 /// Permette di stunnare il nemico: per la durata indicata vengono
@@ -12,18 +11,10 @@ public class Stunnable : MonoBehaviour
     [SerializeField, Tooltip("Script da disattivare durante lo stun (movimento, attacco...)")]
     private Behaviour[] disableWhileStunned;
 
-    [SerializeField, Tooltip("Ferma anche il NavMeshAgent, se presente")]
-    private NavMeshAgent agent;
-
     private Coroutine routine;
     private float stunEndTime;
 
     public bool IsStunned => Time.time < stunEndTime;
-
-    private void Awake()
-    {
-        if (agent == null) TryGetComponent(out agent);
-    }
 
     public void Stun(float duration)
     {
@@ -51,9 +42,6 @@ public class Stunnable : MonoBehaviour
     {
         foreach (Behaviour b in disableWhileStunned)
             if (b != null) b.enabled = !stunned;
-
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
-            agent.isStopped = stunned;
     }
 
     // Se il nemico viene disattivato durante lo stun (es. pooling), ripristina
